@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Light Craft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="js/index.js" defer></script>
+
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body class="antialiased font-sans" x-data="{ mobileMenuOpen: false }">
+    <!-- Mobile Menu Overlay -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transition-opacity ease-linear duration-300"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0" @click="mobileMenuOpen = false"
+        class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" style="display: none;"></div>
+
+    <!-- Mobile Side Menu -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transform transition ease-in-out duration-300"
+        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transform transition ease-in-out duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 md:hidden" style="display: none;">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                    <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                    </div>
+                    LightCraft
+                </div>
+                <button @click="mobileMenuOpen = false" class="text-gray-600 hover:text-black">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a href="index.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Home</a>
+                <a href="services.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Services</a>
+                <a href="process.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Process</a>
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">About</a>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 top-6 px-4">
+        <div
+            class="max-w-6xl mx-auto bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-6 h-16 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                </div>
+                LightCraft
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-black">Home</a>
+                <a href="services.html" class="hover:text-black">Services</a>
+                <a href="process.html" class="hover:text-black">Process</a>
+                <a href="about.html" class="hover:text-black">About</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = true" class="md:hidden text-brand-dark">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-48 pb-24 text-center max-w-5xl mx-auto px-6 reveal active">
+        <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-xs font-bold tracking-wider text-purple-700 uppercase bg-brand-light rounded-full border border-purple-100">
+            <span class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></span>
+            Our Services
+        </div>
+
+        <h1 class="text-6xl md:text-4xl font-display font-bold tracking-tight mb-8 leading-tight hero-gradient-text">
+            AI-Accelerated Software Delivery
+        </h1>
+
+        <p class="text-xl text-gray-500 mb-6 max-w-2xl mx-auto font-sans">
+            We deliver full-stack enterprise applications using human-guided AI agents for product, design, engineering,
+            and QA.
+        </p>
+        <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto font-sans">
+            This enables rapid delivery without compromising architectural rigor.
+        </p>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-5xl font-display font-bold mb-6 text-brand-dark">Core Services</h2>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                    Seasoned engineers with expertise in Gen AI best practices on software delivery
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Service 1: AI-Driven Product Management -->
+                <div
+                    class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">AI-Driven Product Management
+                            </h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">•</span>
+                            <span>AI-assisted PRDs derived from legacy code and business rules</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">•</span>
+                            <span>Future visioning workshops</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">•</span>
+                            <span>Feature prioritization & business case modeling</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">•</span>
+                            <span>Complete product architecture & requirements generation</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Modern UI/UX & Design Systems -->
+                <div class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300"
+                    style="transition-delay: 100ms;">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">Modern UI/UX & Design Systems
+                            </h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 font-bold mt-1">•</span>
+                            <span>AI-accelerated wireframing</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 font-bold mt-1">•</span>
+                            <span>Human-led visual design</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 font-bold mt-1">•</span>
+                            <span>Figma prototypes & reusable components</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 font-bold mt-1">•</span>
+                            <span>Mobile-first + PWA-first design</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Full-Stack Engineering with AI Pairing -->
+                <div class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300"
+                    style="transition-delay: 200ms;">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M10 20l4-16m4 4l4 4m0 0l1 1m-1-1l-1 1m4 4l-8-8" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">Full-Stack Engineering with AI
+                                Pairing</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-bold mt-1">•</span>
+                            <span>Human-architected systems</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-bold mt-1">•</span>
+                            <span>AI-generated frontend + backend code</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-bold mt-1">•</span>
+                            <span>Continuous code reviews by senior engineers</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-bold mt-1">•</span>
+                            <span>Automated testing + CI/CD + observability</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Data, Governance & Platform Engineering -->
+                <div class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300"
+                    style="transition-delay: 200ms;">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">Data, Governance & Platform
+                                Engineering</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-600 font-bold mt-1">•</span>
+                            <span>Data modeling & normalization</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-600 font-bold mt-1">•</span>
+                            <span>API strategy</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-600 font-bold mt-1">•</span>
+                            <span>Row-level security from unified business logic</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-orange-600 font-bold mt-1">•</span>
+                            <span>Auto-auditing systems with complete change trails</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: AI Agents & Automation -->
+                <div class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300"
+                    style="transition-delay: 300ms;">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">AI Agents & Automation</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 font-bold mt-1">•</span>
+                            <span>Document parsing & structured extraction</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 font-bold mt-1">•</span>
+                            <span>Workflow agents for operations</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 font-bold mt-1">•</span>
+                            <span>Agent-driven decision support</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 font-bold mt-1">•</span>
+                            <span>Automated PRDs, QA, and data audits</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: Post-Launch Optimization -->
+                <div class="glass-card p-8 rounded-3xl reveal group hover:-translate-y-2 transition-transform duration-300"
+                    style="transition-delay: 300ms;">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-brand-dark">Post-Launch Optimization</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-600 font-bold mt-1">•</span>
+                            <span>Performance optimization</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-600 font-bold mt-1">•</span>
+                            <span>A/B testing</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-600 font-bold mt-1">•</span>
+                            <span>Feature velocity acceleration</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-600 font-bold mt-1">•</span>
+                            <span>Monitoring dashboards & prompt + model refinement</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-purple-50 to-blue-50 text-center">
+        <div class="max-w-3xl mx-auto px-6 reveal">
+            <h2 class="text-5xl font-display font-bold mb-6 text-brand-dark">Ready to Transform Your Project?</h2>
+            <p class="text-xl text-gray-600 mb-12">
+                Let's discuss how AI-accelerated development can deliver your vision faster without compromising
+                quality.
+            </p>
+            <button
+                class="btn-gradient text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">Book
+                a Discovery Call</button>
+        </div>
+    </section>
+
+    <script>
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => observer.observe(reveal));
+    </script>
+</body>
+
+</html>

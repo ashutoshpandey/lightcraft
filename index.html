@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lander OS – AI Agency Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="js/index.js" defer></script>
+
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body class="antialiased font-sans" x-data="{ mobileMenuOpen: false }">
+    <!-- Mobile Menu Overlay -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transition-opacity ease-linear duration-300"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0" @click="mobileMenuOpen = false"
+        class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" style="display: none;"></div>
+
+    <!-- Mobile Side Menu -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transform transition ease-in-out duration-300"
+        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transform transition ease-in-out duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 md:hidden" style="display: none;">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                    <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                    </div>
+                    LightCraft
+                </div>
+                <button @click="mobileMenuOpen = false" class="text-gray-600 hover:text-black">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a href="index.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Home</a>
+                <a href="services.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Services</a>
+                <a href="process.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Process</a>
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">About</a>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 top-6 px-4">
+        <div
+            class="max-w-6xl mx-auto bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-6 h-16 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                </div>
+                LightCraft
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-black">Home</a>
+                <a href="services.html" class="hover:text-black">Services</a>
+                <a href="process.html" class="hover:text-black">Process</a>
+                <a href="about.html" class="hover:text-black">About</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = true" class="md:hidden text-brand-dark">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Decorative background elements -->
+    <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-20 left-10 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float">
+        </div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-40 left-1/3 w-72 h-72 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"
+            style="animation-delay: 4s;"></div>
+    </div>
+
+    <section class="relative pt-56 pb-32 text-center max-w-6xl mx-auto px-6 reveal active">
+        <div
+            class="inline-flex items-center gap-2 px-5 py-2 mb-10 text-xs font-bold tracking-wider text-purple-700 uppercase bg-brand-light rounded-full border border-purple-100 shadow-sm">
+            <span class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></span>
+            Expert-in-the-Loop Craftsmanship
+        </div>
+
+        <h1 class="text-7xl md:text-5xl font-display font-bold tracking-tight mb-10 leading-[1.1] hero-gradient-text">
+            Ship Software 10x Cheaper,<br>3x Faster <span class="inline-block">Powered by Agentic AI</span>
+        </h1>
+
+        <p class="text-2xl text-gray-600 mb-16 max-w-3xl mx-auto font-sans leading-relaxed">
+            Breakneck roadmap velocity with modern AI engineering, honed product sense, and user-centered design to
+            deliver production-ready software, and scalable delivery capability.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-5 mb-32">
+            <button
+                class="btn-gradient text-white px-10 py-5 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center justify-center gap-3">
+                Book a Discovery Call
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </button>
+            <button
+                class="bg-white text-brand-dark px-10 py-5 rounded-full font-bold text-lg border-2 border-gray-200 hover:border-brand-dark hover:shadow-lg transition-all">
+                View Our Work
+            </button>
+        </div>
+
+        <div class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wider">Trusted by innovative companies
+            worldwide</div>
+        <div
+            class="flex flex-wrap justify-center items-center gap-12 opacity-40 grayscale hover:grayscale-0 hover:opacity-80 transition-all duration-500">
+            <div class="font-display font-bold text-2xl">ACME Corp</div>
+            <div class="font-display font-bold text-2xl">GlobalBank</div>
+            <div class="font-display font-bold text-2xl">Stripe</div>
+            <div class="font-display font-bold text-2xl">Linear</div>
+            <div class="font-display font-bold text-2xl">Raycast</div>
+        </div>
+    </section>
+
+    <section id="process"
+        class="relative py-32 bg-gradient-to-b from-white via-[#fcfbfc] to-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24 reveal">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers shadow-sm">
+                    <svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                    Process
+                </div>
+                <h2 class="text-5xl md:text-6xl font-display font-bold mb-6 text-brand-dark leading-tight">A New
+                    Standard in<br>Software Delivery
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-3 leading-relaxed">Traditional development cycles
+                    are slow, expensive, and full
+                    of waste.</p>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">Our engineers have cracked the
+                    agentic secret sauce to deliver
+                    enterprise-grade applications within a fraction of the resources and time, with an eye to reuse and
+                    scale.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div
+                    class="glass-card p-10 rounded-3xl relative group hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 reveal border-l-4 border-transparent hover:border-purple-500">
+                    <div
+                        class="absolute top-6 right-6 text-gray-100 font-numbers font-bold text-7xl group-hover:text-purple-50 transition-colors pointer-events-none">
+                        1</div>
+
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-purple-50 to-white border border-purple-100 rounded-2xl flex items-center justify-center text-xl mb-8 shadow-md relative z-10 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-[#1c1629]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-display font-bold mb-2 text-brand-dark relative z-10">Human-AI paired
+                        development
+                    </h3>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl relative group hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 reveal border-l-4 border-transparent hover:border-blue-500"
+                    style="transition-delay: 100ms;">
+                    <div
+                        class="absolute top-6 right-6 text-gray-100 font-numbers font-bold text-7xl group-hover:text-blue-50 transition-colors pointer-events-none">
+                        2</div>
+
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl flex items-center justify-center text-xl mb-8 shadow-md relative z-10 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-[#1c1629]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 5.5l-3-3a2.121 2.121 0 00-3 3L11 7" />
+                            <path d="M12 15l-3 3a2.121 2.121 0 01-3-3l1.5-1.5" />
+                            <path d="M9.5 9.5L5 14c-1.5 1.5-2 4-2 4s2.5-.5 4-2l4.5-4.5" />
+                            <path d="M12.5 12.5l7 7c1.5 1.5 4-2 4-2s-.5-2.5-2-4l-7-7" />
+                            <path d="M16 8l3-3" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-display font-bold mb-2 text-brand-dark relative z-10">User-centric design
+                    </h3>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl relative group hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 reveal border-l-4 border-transparent hover:border-green-500"
+                    style="transition-delay: 200ms;">
+                    <div
+                        class="absolute top-6 right-6 text-gray-100 font-numbers font-bold text-7xl group-hover:text-green-50 transition-colors pointer-events-none">
+                        3</div>
+
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-green-50 to-white border border-green-100 rounded-2xl flex items-center justify-center text-xl mb-8 shadow-md relative z-10 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-[#1c1629]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18v-6a9 9 0 0118 0v6" />
+                            <path
+                                d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-display font-bold mb-2 text-brand-dark relative z-10">Designed for
+                        iterability + scale</h3>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl relative group hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 reveal border-l-4 border-transparent hover:border-orange-500"
+                    style="transition-delay: 300ms;">
+                    <div
+                        class="absolute top-6 right-6 text-gray-100 font-numbers font-bold text-7xl group-hover:text-orange-50 transition-colors pointer-events-none">
+                        4</div>
+
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-orange-50 to-white border border-orange-100 rounded-2xl flex items-center justify-center text-xl mb-8 shadow-md relative z-10 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-[#1c1629]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18v-6a9 9 0 0118 0v6" />
+                            <path
+                                d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-display font-bold mb-2 text-brand-dark relative z-10">Grounded in modern
+                        enterprise architecture</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 text-center max-w-6xl mx-auto px-6 reveal">
+        <div
+            class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers shadow-sm">
+            <svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+            Based on a Core Philosophy
+        </div>
+        <h2 class="text-5xl md:text-6xl font-display font-bold tracking-tight mb-10 leading-tight hero-gradient-text">
+            Keep Your Team,<br>Accelerate Your Future
+        </h2>
+
+        <p class="text-2xl text-gray-600 mb-6 max-w-3xl mx-auto font-sans leading-relaxed">
+            Senior product leaders, seasoned engineers, and domain-specific AI agents guide future state ideation within
+            your core strategy to deliver faster from concept to value, with less overhead.
+        </p>
+    </section>
+
+    <section class="relative py-32 bg-gradient-to-b from-white via-[#fcfbfc] to-white text-center mx-auto px-6 reveal">
+        <div class="max-w-6xl mx-auto">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-widest text-green-600 uppercase bg-green-50 rounded-full border border-green-100 shadow-sm">
+                <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Case Study
+            </div>
+            <h2
+                class="text-5xl md:text-6xl font-display font-bold tracking-tight mb-10 leading-tight hero-gradient-text">
+                Global B2B Marketplace<br>(re)Built From Scratch
+            </h2>
+
+            <p class="text-2xl text-gray-600 mb-16 max-w-4xl mx-auto font-sans leading-relaxed">
+                A 10-person U.S. company operating in 60+ countries needed to rebuild their ecommerce platform. A dev
+                shop
+                quoted $600k and 15 months. By choosing Light Craft Labs:
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
+                <div class="glass-card p-8 rounded-2xl text-left group hover:-translate-y-2 transition-all">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-2">Cost Savings</h3>
+                            <p class="text-gray-600 mb-3">Rebuilt entire platform for <span
+                                    class="font-bold text-purple-600">$60k</span> (1/10th cost)</p>
+                            <p class="text-gray-600">Hosting costs reduced from <span class="font-bold">$900 →
+                                    $90/month</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl text-left group hover:-translate-y-2 transition-all">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-2">Speed to Market</h3>
+                            <p class="text-gray-600 mb-3">Delivered in <span class="font-bold text-blue-600">5
+                                    months</span> (1/3 the time)</p>
+                            <p class="text-gray-600">Modern React/Node/Postgres stack</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl text-left group hover:-translate-y-2 transition-all">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-2">Customer Impact</h3>
+                            <p class="text-gray-600 mb-3">NPS boosted from <span class="font-bold text-green-600">30s →
+                                    90s</span></p>
+                            <p class="text-gray-600">Order value increased <span class="font-bold">300%</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl text-left group hover:-translate-y-2 transition-all">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-2">Technical Excellence</h3>
+                            <p class="text-gray-600 mb-3">Database: <span class="font-bold text-orange-600">193 → 65
+                                    tables</span></p>
+                            <p class="text-gray-600">Patented features + agentic workflows</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 text-center mx-auto px-6 reveal">
+        <div class="max-w-6xl mx-auto">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50 rounded-full border border-blue-100 shadow-sm">
+                <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Who We Help
+            </div>
+            <h2
+                class="text-5xl md:text-6xl font-display font-bold tracking-tight mb-10 leading-tight hero-gradient-text">
+                Built for Forward-Thinking<br>Organizations
+            </h2>
+
+            <p class="text-2xl text-gray-600 mb-16 max-w-4xl mx-auto font-sans leading-relaxed">
+                We partner with organizations ready to embrace gen AI to deliver time-to-value. From strategic guidance
+                and
+                AI readiness assessment to scoping and building your first use case.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
+                <div
+                    class="glass-card p-10 rounded-3xl text-left group hover:-translate-y-2 transition-all border-l-4 border-transparent hover:border-purple-500">
+                    <div class="flex items-start gap-5">
+                        <div
+                            class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Series B+ Startups</h3>
+                            <p class="text-gray-600 leading-relaxed">Fast-growing companies ready to scale their
+                                engineering capabilities with AI-accelerated development and modern architecture.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-10 rounded-3xl text-left group hover:-translate-y-2 transition-all border-l-4 border-transparent hover:border-blue-500">
+                    <div class="flex items-start gap-5">
+                        <div
+                            class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Enterprise Business Units
+                            </h3>
+                            <p class="text-gray-600 leading-relaxed">Innovation-focused teams within large organizations
+                                seeking to modernize workflows and embrace agentic AI capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-10 rounded-3xl text-left group hover:-translate-y-2 transition-all border-l-4 border-transparent hover:border-green-500">
+                    <div class="flex items-start gap-5">
+                        <div
+                            class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">New Agentic Products</h3>
+                            <p class="text-gray-600 leading-relaxed">Organizations launching innovative digital products
+                                powered by AI automation, intelligent workflows, and next-gen user experiences.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-10 rounded-3xl text-left group hover:-translate-y-2 transition-all border-l-4 border-transparent hover:border-orange-500">
+                    <div class="flex items-start gap-5">
+                        <div
+                            class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Legacy Modernization</h3>
+                            <p class="text-gray-600 leading-relaxed">Companies transforming outdated systems into
+                                modern, scalable platforms with clean architecture and AI-enhanced capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="glass-card p-10 rounded-3xl max-w-4xl mx-auto bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-100">
+                <div class="flex items-start gap-6">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Two Engagement Models</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">Augment your team with our AI expertise, or
+                            engage us to build and deploy your first gen AI accelerated system end-to-end. Build
+                            organizational capability in the process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 bg-gradient-to-b from-white via-[#fcfbfc] to-white text-center mx-auto px-6 reveal">
+        <div class="max-w-6xl mx-auto">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-widest text-indigo-600 uppercase bg-indigo-50 rounded-full border border-indigo-100 shadow-sm">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                Deliverables
+            </div>
+            <h2
+                class="text-5xl md:text-6xl font-display font-bold tracking-tight mb-10 leading-tight hero-gradient-text">
+                A Reusable Library<br>That Compounds
+            </h2>
+
+            <p class="text-2xl text-gray-600 mb-16 max-w-4xl mx-auto font-sans leading-relaxed">
+                When you engage with us on software delivery, we create production-ready assets that accelerate every
+                future initiative.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Design Systems</h3>
+                    <p class="text-gray-600">Figma prototypes, component libraries, and style guides for consistent
+                        UI/UX</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Reusable Components</h3>
+                    <p class="text-gray-600">Battle-tested, documented frontend and backend modules ready to scale</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Technical Architecture</h3>
+                    <p class="text-gray-600">System diagrams, API specs, data models, and scalable infrastructure
+                        patterns</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Prompt Library</h3>
+                    <p class="text-gray-600">Optimized AI prompts and workflows for your specific domain and use cases
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Agentic Modules</h3>
+                    <p class="text-gray-600">Pre-built AI agents for automation, decision support, and workflow
+                        orchestration</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center group hover:-translate-y-2 transition-all">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-3">Tested Pipelines</h3>
+                    <p class="text-gray-600">CI/CD workflows, automated testing, and observability infrastructure</p>
+                </div>
+            </div>
+
+            <div
+                class="glass-card p-12 rounded-3xl max-w-4xl mx-auto bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-2 border-indigo-100">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div
+                        class="w-20 h-20 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-xl">
+                        <svg class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-3xl text-brand-dark mb-4">Accelerating Velocity</h3>
+                <p class="text-xl text-gray-700 leading-relaxed">Every component, pattern, and system we build becomes
+                    part of your organizational DNA. <span class="font-bold text-purple-600">Your future roadmap
+                        accelerates by default.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!--
+    <section id="pricing" class="py-24 bg-white border-t border-gray-100" x-data="{ annual: true }">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div
+                    class="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers">
+                    PRICING</div>
+                <h2 class="text-4xl font-display font-bold mb-4 text-gray-900">Pricing plans</h2>
+                <p class="text-gray-500 mb-8">Straightforward charges, devoid of hidden fees.</p>
+
+                <div class="inline-flex items-center bg-gray-100 p-1 rounded-full relative cursor-pointer"
+                    @click="annual = !annual">
+                    <div class="px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300"
+                        :class="!annual ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'">Monthly</div>
+                    <div class="px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300"
+                        :class="annual ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'">Yearly</div>
+                    <div
+                        class="absolute -right-20 top-0.5 bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-1 rounded-full">
+                        30% off</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <div class="p-8 rounded-[2rem] border border-gray-200 bg-white shadow-xl reveal">
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Starter</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-5xl font-numbers font-bold text-gray-900"
+                            x-text="annual ? '$750' : '$899'">$750</span>
+                        <span class="text-gray-500 text-sm">/mo</span>
+                    </div>
+                    <button
+                        class="w-full py-3 rounded-full border border-gray-200 font-semibold hover:bg-gray-50 transition mb-8">Get
+                        Started</button>
+                    <ul class="space-y-4 text-sm text-gray-600">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Basic AI tools usage
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Limited automation
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Real-time reporting
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-[2rem] border border-purple-200 bg-white shadow-xl relative transform md:-translate-y-4 reveal"
+                    style="transition-delay: 100ms; box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.15);">
+                    <div
+                        class="absolute top-0 right-0 bg-purple-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg rounded-tr-[1.8rem] uppercase tracking-wider">
+                        Popular</div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Pro</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-5xl font-numbers font-bold text-gray-900"
+                            x-text="annual ? '$1700' : '$1999'">$1700</span>
+                        <span class="text-gray-500 text-sm">/mo</span>
+                    </div>
+                    <button
+                        class="w-full py-3 rounded-full bg-black text-white font-semibold hover:opacity-90 transition mb-8">Get
+                        Started</button>
+                    <p class="text-xs font-bold text-gray-900 mb-4">Everything in starter plan</p>
+                    <ul class="space-y-4 text-sm text-gray-600">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Integrations with 3rd-party
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Advanced analytics
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Premium chatbot features
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-[2rem] border border-gray-200 bg-white shadow-xl reveal"
+                    style="transition-delay: 200ms;">
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Enterprise</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-5xl font-numbers font-bold text-gray-900"
+                            x-text="annual ? '$4700' : '$5500'">$4700</span>
+                        <span class="text-gray-500 text-sm">/mo</span>
+                    </div>
+                    <button
+                        class="w-full py-3 rounded-full border border-gray-200 bg-white font-semibold hover:bg-gray-50 transition mb-8">Get
+                        Started</button>
+                    <p class="text-xs font-bold text-gray-900 mb-4">Everything in pro plan</p>
+                    <ul class="space-y-4 text-sm text-gray-600">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Dedicated growth manager
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Custom reports
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Fully customized AI solutions
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-gray-100 bg-white">
+        <div
+            class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+            <div class="reveal">
+                <div class="text-4xl font-numbers font-extrabold text-gray-900 mb-1">10k+</div>
+                <div class="text-sm text-gray-500 font-medium">Happy users</div>
+            </div>
+            <div class="reveal">
+                <div class="text-4xl font-numbers font-extrabold text-gray-900 mb-1">249k+</div>
+                <div class="text-sm text-gray-500 font-medium">Total hrs saved</div>
+            </div>
+            <div class="reveal">
+                <div class="text-4xl font-numbers font-extrabold text-gray-900 mb-1">4.8</div>
+                <div class="text-sm text-gray-500 font-medium">Average Rating</div>
+            </div>
+            <div class="reveal">
+                <div class="text-4xl font-numbers font-extrabold text-gray-900 mb-1">100%</div>
+                <div class="text-sm text-gray-500 font-medium">Secure</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers">
+                        PROJECTS
+                    </div>
+                    <h2 class="text-4xl font-display font-bold text-gray-900">Our Latest Projects</h2>
+                </div>
+                <a href="#" class="text-sm font-semibold hover:text-purple-600 transition">View all projects →</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-[4/3] bg-gray-100 rounded-2xl mb-4 overflow-hidden border border-gray-100">
+                        <img src="https://placehold.co/600x400/f3f4f6/a1a1aa?text=Sales+Workflow"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-lg">Sales Workflow</h4>
+                        <span class="text-xs border px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-sm text-gray-500">Automated lead follow-ups and CRM tasks.</p>
+                </div>
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-[4/3] bg-gray-100 rounded-2xl mb-4 overflow-hidden border border-gray-100">
+                        <img src="https://placehold.co/600x400/f3f4f6/a1a1aa?text=Healthcare+AI"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-lg">Healthcare Intake</h4>
+                        <span class="text-xs border px-2 py-1 rounded">2024</span>
+                    </div>
+                    <p class="text-sm text-gray-500">Intake automation system for clinics.</p>
+                </div>
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-[4/3] bg-gray-100 rounded-2xl mb-4 overflow-hidden border border-gray-100">
+                        <img src="https://placehold.co/600x400/f3f4f6/a1a1aa?text=Tagging+Tool"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-lg">Product Tagging</h4>
+                        <span class="text-xs border px-2 py-1 rounded">2023</span>
+                    </div>
+                    <p class="text-sm text-gray-500">AI tool that auto-tagged 10K+ SKUs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50 border-t border-gray-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers">
+                    AI-AUTOMATION
+                </div>
+                <h2 class="text-4xl font-display font-bold mb-6 text-gray-900">Custom AI Model Development</h2>
+                <p class="text-gray-500 mb-8 text-lg">Get AI solutions built around your unique needs. We design
+                    architectures that fit your specific business logic perfectly.</p>
+
+                <div
+                    class="relative w-full h-48 bg-purple-50 rounded-xl overflow-hidden border border-purple-100 shadow-sm animate-float mt-8">
+                    <img src="https://placehold.co/600x300/f0f5ff/a1a1aa?text=AI+Dashboard+Visualization"
+                        class="w-full h-full object-cover opacity-80 mix-blend-multiply">
+                    <div class="absolute inset-0 bg-gradient-to-t from-white/50 to-transparent"></div>
+                </div>
+
+            </div>
+
+            <div class="relative bg-[#1E1E1E] rounded-2xl shadow-2xl border border-gray-800 overflow-hidden reveal">
+                <div class="flex items-center gap-2 px-4 py-3 bg-[#2D2D2D] border-b border-gray-700">
+                    <div class="flex gap-1.5">
+                        <div class="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+                    </div>
+                    <span class="ml-2 text-xs text-gray-400 font-mono">agent.py</span>
+                </div>
+                <div class="p-6 overflow-x-auto">
+                    <pre class="font-mono text-sm text-gray-300 leading-relaxed">
+<span class="text-[#C586C0]">class</span> <span class="text-[#DCDCAA]">AutomationAgent</span>:
+    <span class="text-[#C586C0]">def</span> <span class="text-[#DCDCAA]">__init__</span>(self, limit):
+        <span class="text-[#569CD6]">self</span>.limit = limit
+        <span class="text-[#569CD6]">self</span>.status = <span class="text-[#CE9178]">"idle"</span>
+
+    <span class="text-[#C586C0]">def</span> <span class="text-[#DCDCAA]">analyze_workload</span>(self, load):
+        <span class="text-[#C586C0]">if</span> load > <span class="text-[#569CD6]">self</span>.limit:
+            <span class="text-[#569CD6]">self</span>.status = <span class="text-[#CE9178]">"active"</span>
+            <span class="text-[#C586C0]">return</span> <span class="text-[#CE9178]">"Optimizing..."</span>
+        <span class="text-[#C586C0]">return</span> <span class="text-[#CE9178]">"Standby"</span>
+</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="customers" class="py-32 bg-white overflow-hidden">
+        <div class="text-center mb-16 reveal">
+            <div
+                class="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-widest text-purple-600 uppercase bg-purple-50 rounded-full border border-purple-100 font-numbers">
+                CUSTOMERS</div>
+            <h2 class="text-4xl font-display font-bold mb-4 text-gray-900">Our customers love us</h2>
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-content animate-marquee">
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Working with this AI agency has been a game-changer
+                        for our team. Their smart solutions help us make better decisions."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Ryan Harper</div>
+                            <div class="text-xs text-gray-400">Harper Education</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"The perfect partner for AI-driven innovation. They
+                        simplified our workflows and gave our marketing team the tools."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Mia Emirt</div>
+                            <div class="text-xs text-gray-400">Emirt Agency</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"We've seen measurable growth since using their AI
+                        solutions. It's intuitive, fast, and integrates seamlessly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Emily Johnson</div>
+                            <div class="text-xs text-gray-400">Johnson Marketing</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Finally, AI services designed with users in mind.
+                        Everything we need is here, smart automation, insights."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Sophia Martin</div>
+                            <div class="text-xs text-gray-400">Martin Agency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Working with this AI agency has been a game-changer
+                        for our team. Their smart solutions help us make better decisions."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Ryan Harper</div>
+                            <div class="text-xs text-gray-400">Harper Education</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"The perfect partner for AI-driven innovation. They
+                        simplified our workflows and gave our marketing team the tools."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Mia Emirt</div>
+                            <div class="text-xs text-gray-400">Emirt Agency</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"We've seen measurable growth since using their AI
+                        solutions. It's intuitive, fast, and integrates seamlessly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Emily Johnson</div>
+                            <div class="text-xs text-gray-400">Johnson Marketing</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card w-[400px] p-8 rounded-3xl flex flex-col justify-between shrink-0">
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Finally, AI services designed with users in mind.
+                        Everything we need is here, smart automation, insights."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Sophia Martin</div>
+                            <div class="text-xs text-gray-400">Martin Agency</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 max-w-3xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-10 text-center">Questions answered</h2>
+        <div class="space-y-4">
+            <details
+                class="group bg-gray-50 rounded-2xl border border-gray-100 open:bg-white open:shadow-lg transition-all duration-300">
+                <summary
+                    class="flex justify-between items-center p-6 cursor-pointer font-medium text-gray-900 list-none text-lg">
+                    <span>What is included in the Starter plan?</span>
+                    <span class="transition transform group-open:rotate-180 text-gray-400">▼</span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-500 leading-relaxed">
+                    The Starter plan gives you access to basic AI tools, limited automation workflows, and real-time
+                    reporting.
+                </div>
+            </details>
+        </div>
+    </section>
+    -->
+
+    <footer class="pt-24 pb-12 text-center border-t border-gray-100 bg-gradient-to-b from-purple-50/50 to-white">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <div class="font-hand text-xl text-purple-900 mb-12">
+                “ We Know your problems. We know your target audience and how you can grow rapidly with the help of
+                automation „
+            </div>
+            <h2 class="text-5xl md:text-7xl font-display font-bold mb-8 text-black tracking-tight leading-tight">What
+                you still waiting!!</h2>
+            <p class="text-gray-500 text-lg mb-12 max-w-xl mx-auto">Ready to unlock the full potential of AI for your
+                business?</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-24">
+                <a href="#pricing"
+                    class="btn-gradient text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:-translate-y-1 transition-transform">Get
+                    Started for Free</a>
+            </div>
+            <div class="border-t border-gray-200 pt-8 text-xs text-gray-400 font-medium">© 2025 LanderOS</div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>

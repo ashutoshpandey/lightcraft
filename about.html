@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Light Craft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="js/index.js" defer></script>
+
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body class="antialiased font-sans" x-data="{ mobileMenuOpen: false }">
+    <!-- Mobile Menu Overlay -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transition-opacity ease-linear duration-300"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0" @click="mobileMenuOpen = false"
+        class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" style="display: none;"></div>
+
+    <!-- Mobile Side Menu -->
+    <div x-show="mobileMenuOpen" x-transition:enter="transform transition ease-in-out duration-300"
+        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transform transition ease-in-out duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 md:hidden" style="display: none;">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                    <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                    </div>
+                    LightCraft
+                </div>
+                <button @click="mobileMenuOpen = false" class="text-gray-600 hover:text-black">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a href="index.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Home</a>
+                <a href="services.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Services</a>
+                <a href="process.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">Process</a>
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-600 hover:text-black py-2 border-b border-gray-100">About</a>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 top-6 px-4">
+        <div
+            class="max-w-6xl mx-auto bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-6 h-16 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+                <div class="w-8 h-8 bg-brand-dark rounded-lg flex items-center justify-center text-white text-xs">L
+                </div>
+                LightCraft
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-black">Home</a>
+                <a href="services.html" class="hover:text-black">Services</a>
+                <a href="process.html" class="hover:text-black">Process</a>
+                <a href="about.html" class="hover:text-black">About</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = true" class="md:hidden text-brand-dark">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-48 pb-24 text-center max-w-5xl mx-auto px-6 reveal active">
+        <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-xs font-bold tracking-wider text-purple-700 uppercase bg-brand-light rounded-full border border-purple-100">
+            <span class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></span>
+            About Us
+        </div>
+
+        <h1 class="text-6xl md:text-4xl font-display font-bold tracking-tight mb-8 leading-tight hero-gradient-text">
+            Reinventing Enterprise Software Delivery
+        </h1>
+
+        <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto font-sans">
+            Combining the judgment of seasoned leaders with agentic AI that executes at unprecedented speed.
+        </p>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="about" class="py-24 bg-gradient-to-b from-white to-purple-50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="reveal mb-16">
+                <h2 class="text-5xl font-display font-bold mb-8 text-brand-dark">Our Mission</h2>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    To reinvent enterprise software delivery by combining the judgment of seasoned product and
+                    engineering leaders with agentic AI that executes at unprecedented speed.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 reveal">
+                <div class="glass-card p-8 rounded-3xl">
+                    <h3 class="text-2xl font-display font-bold text-brand-dark mb-6">We Believe Teams Deserve</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">✓</span>
+                            <span>Faster time-to-value</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">✓</span>
+                            <span>Dramatically lower costs</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">✓</span>
+                            <span>Beautiful, maintainable systems</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">✓</span>
+                            <span>Tools that scale, not pile up tech debt</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold mt-1">✓</span>
+                            <span>Future-first architecture driven by reusable AI components</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl bg-gradient-to-br from-purple-50 to-white">
+                    <h3 class="text-2xl font-display font-bold text-brand-dark mb-6">Expert-in-the-Loop AI Acceleration
+                    </h3>
+                    <p class="text-gray-600 mb-6">We combine:</p>
+                    <ul class="space-y-3 text-gray-600 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Product sense</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Design judgment</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Technical architecture</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Human-AI pairing</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Reusable components + patterns</span>
+                        </li>
+                    </ul>
+                    <p class="text-gray-700 font-semibold border-t border-gray-200 pt-6">
+                        Everything we build compounds into your organization's future velocity. Every project is
+                        designed to be used — not thrown away.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-5xl font-display font-bold mb-6 text-brand-dark">Our Founders</h2>
+                <p class="text-lg text-gray-500">
+                    Led by seasoned leaders combining product vision with technical excellence
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Founder 1 -->
+                <div class="reveal">
+                    <div class="glass-card p-8 rounded-3xl h-full">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center text-white mb-6 shadow-md">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold text-brand-dark mb-2">Rishi Diwan</h3>
+                        <p class="text-purple-600 font-semibold mb-6">Business Co-Founder</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Rishi is a futurist PM leader with deep experience across consumer, sports, and financial
+                            ecosystems. He has led portfolio and GTM strategy for over $1B+ ARR businesses, driven rapid
+                            incubation across Fortune 100 companies, and held leadership roles at SAP, Salesforce, and
+                            JP Morgan.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed border-t border-gray-200 pt-6">
+                            He is known for bridging human-centered thinking with cutting-edge AI, helping organizations
+                            see around corners and build boldly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Founder 2 -->
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <div class="glass-card p-8 rounded-3xl h-full">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white mb-6 shadow-md">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold text-brand-dark mb-2">Vidur S. Bhatnagar</h3>
+                        <p class="text-blue-600 font-semibold mb-6">Tech Co-Founder</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Vidur is a full-stack engineer, maker, and former PM who wrote his first line of code at age
+                            10 and sold his first company at 22. He brings 0→1 expertise from startups to Amazon-scale
+                            systems, holds 15+ awards, 5 patents, 2 publications, and is currently an MS Robotics
+                            candidate at UPenn.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed border-t border-gray-200 pt-6">
+                            He leads architecture, agentic engineering, and technical innovation across all Light Craft
+                            Labs projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extended Network Section -->
+    <section class="py-24 bg-gradient-to-b from-white to-blue-50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-5xl font-display font-bold mb-6 text-brand-dark">Our Extended Network</h2>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                    Access to top talent when you need it, with founder-level precision
+                </p>
+            </div>
+
+            <div class="glass-card p-12 rounded-3xl reveal">
+                <p class="text-gray-600 mb-8">We maintain a bench of:</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-gray-900 mb-1">AI Practitioners</h4>
+                            <p class="text-gray-600 text-sm">Cutting-edge ML and agentic AI specialists</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M10 20l4-16m4 4l4 4m0 0l1 1m-1-1l-1 1m4 4l-8-8" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-gray-900 mb-1">Full-Stack Developers</h4>
+                            <p class="text-gray-600 text-sm">Frontend, backend, and infrastructure experts</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-gray-900 mb-1">Designers</h4>
+                            <p class="text-gray-600 text-sm">UX/UI and design system specialists</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747c5.5 0 10-4.998 10-10.747S17.5 6.253 12 6.253z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-gray-900 mb-1">Applied Researchers</h4>
+                            <p class="text-gray-600 text-sm">Innovation and R&D technical leaders</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p
+                    class="text-gray-700 font-semibold mt-12 p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-100">
+                    This gives clients the scalability of a studio with the precision of a founder-led team.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Let's Build Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="glass-card p-12 rounded-3xl reveal text-center">
+                <h2 class="text-5xl font-display font-bold mb-8 text-brand-dark">Let's Build What's Next</h2>
+                <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Whether you're modernizing a legacy platform, accelerating a new initiative, or exploring agentic
+                    automation — we can help you deliver faster, better, and smarter than traditional teams can dream
+                    of.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button
+                        class="btn-gradient text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+                        Book a Call
+                    </button>
+                    <a href="mailto:mail@vidurbhatnagar.com"
+                        class="text-brand-dark px-8 py-4 rounded-full font-bold text-lg border-2 border-brand-dark hover:bg-brand-dark hover:text-white transition-all">
+                        mail@vidurbhatnagar.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => observer.observe(reveal));
+    </script>
+</body>
+
+</html>
